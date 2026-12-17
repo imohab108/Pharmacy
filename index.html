@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="صيدلية المصطفى">
+<meta name="theme-color" content="#0b73ad">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>body{padding-top:env(safe-area-inset-top)}[hidden]{display:none!important}</style>
+<title>صيدلية د. محمد المصطفى</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="متجر صيدلية د. محمد المصطفى للتوصيل داخل الخرطوم. يتصفح الزبون المنتجات، يضيفها للسلة، ويرسل الطلب عبر واتساب.">
+<style>
+/* layout: green pharmacy header, search, category chips, product grid, cart and order form below */
+:root{--bg:#f4faff;--card:#fff;--fg:#123047;--mute:#547084;--line:#d3e8f7;--brand:#0b73ad;--onbrand:#fff;--gold:#8a5a00;--soft:#e3f3fd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1720;--card:#132430;--fg:#e6f3fc;--mute:#99b3c6;--line:#264154;--brand:#1a7fb8;--onbrand:#fff;--gold:#e8b95a;--soft:#1a3242;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1720;--card:#132430;--fg:#e6f3fc;--mute:#99b3c6;--line:#264154;--brand:#1a7fb8;--onbrand:#fff;--gold:#e8b95a;--soft:#1a3242;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Geeza Pro",sans-serif;font-size:15px;line-height:1.6}
+main{max-width:520px;margin:auto;direction:rtl;padding-block:14px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--soft);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:center}
+header svg{flex:none}h1{font-size:20px;margin:0;line-height:1.4}header p{margin:2px 0 0;font-size:13px}
+h2{font-size:17px;margin:22px 0 10px}
+input,textarea,select,button{font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px 12px;box-sizing:border-box}
+button{cursor:pointer}#q{width:100%;margin-top:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips button{font-size:14px;padding:5px 14px;border-radius:99px}
+.chips [aria-pressed="true"],.go{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ico{background:var(--soft);border-radius:12px;aspect-ratio:4/3;overflow:hidden}.ico>*{width:100%;height:100%;display:block;object-fit:contain}
+.p b{font-size:14px;line-height:1.5}.rx{color:var(--gold);font-size:12px}.mute{color:var(--mute);font-size:13px}
+.p button{margin-top:auto}
+.line{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.line span{flex:1;min-width:0}.line button{width:38px;padding:4px}
+label{display:block;font-size:13px;color:var(--mute);margin-top:10px}label>*{width:100%;margin-top:4px}
+.go{width:100%;margin-top:14px;font-weight:700;display:block;text-align:center}
+#jump{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:488px;margin:auto;direction:rtl}
+#out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.bank{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+a.go{color:var(--onbrand);text-decoration:none;border-radius:12px;padding:10px}
+</style>
+</head><body>
+<main>
+<header>
+<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#0b73ad"/><path fill="#fff" d="M21 11h10v10h10v10H31v10H21V31H11V21h10z"/></svg>
+<div><h1>صيدلية دكتور محمد المصطفى</h1><p>توصيل الأدوية والمستلزمات داخل الخرطوم</p><p>من السبت إلى الخميس، 9 صباحاً – 9 مساءً</p><p id="open"></p></div>
+</header>
+<input id="q" type="search" placeholder="ابحث عن دواء أو منتج" aria-label="بحث">
+<div class="chips" id="chips"></div>
+<div id="grid"></div>
+<p class="mute">الصور رسوم توضيحية والأسعار تقريبية. الصيدلي يؤكد التوفر والسعر النهائي.</p>
+
+<h2 id="cartTitle">سلتك</h2>
+<div id="cart"></div>
+<form id="f">
+<label>دواء غير موجود في القائمة<input id="extra"></label>
+<label>الاسم<input id="name" required></label>
+<label>رقم الهاتف<input id="phone" type="tel" required></label>
+<label>المنطقة<select id="area"><option>الخرطوم</option><option>أم درمان</option><option>بحري</option></select></label>
+<label>العنوان ووصف المكان<textarea id="addr" rows="2" required></textarea></label>
+<p class="mute">أدوية الروشتة لا تُصرف بدونها. أرفق صورتها في محادثة واتساب.</p>
+<label>طريقة الدفع<select id="pay"><option>الدفع عند الاستلام</option><option>بنكك</option></select></label>
+<div class="bank"><b>بنكك</b><div>رقم الحساب: <span id="acc" dir="ltr">3473483</span></div><div>الاسم: مهاب السر حسن</div>
+<button type="button" id="copyacc">نسخ رقم الحساب</button>
+<p class="mute">حوّل بعد ما الصيدلي يؤكد السعر النهائي، وأرسل صورة الإشعار في واتساب.</p></div>
+<button class="go">تجهيز الطلب</button>
+</form>
+<div id="done" hidden>
+<p id="out"></p>
+<a class="go" id="wa" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+<button class="go" id="copy" type="button">نسخ الطلب</button>
+</div>
+<button class="go" id="jump" type="button" hidden></button>
+</main>
+<script>
+// ===== إعدادات الصيدلية: عدّل هنا =====
+const WHATSAPP='249114598167'; // رقم الصيدلية
+const PRODUCTS=[ // [الاسم, القسم, الرمز, السعر بالجنيه (0 = عند التأكيد), يحتاج روشتة]
+['باراسيتامول 500 ملجم','أدوية','💊',2000,false],
+['أملاح الإرواء الفموي','أدوية','🥤',500,false],
+['أموكسيسيلين 500 ملجم','أدوية','💊',6000,true],
+['ميتفورمين 500 ملجم','أدوية','💊',5000,true],
+['فيتامين سي','فيتامينات','🍊',4000,false],
+['فيتامين د','فيتامينات','☀️',6000,false],
+['شاش طبي معقم','إسعافات','🩹',1500,false],
+['مطهر جروح','إسعافات','🧴',3000,false],
+['جهاز قياس الضغط','أجهزة','🩺',60000,false],
+['ميزان حرارة','أجهزة','🌡️',8000,false],
+['حفاضات أطفال','العناية','👶',15000,false],
+['واقي شمس','العناية','🧴',12000,false]];
+// =====================================
+const $=id=>document.getElementById(id);
+let cart={},cat='الكل';
+try{cart=JSON.parse(localStorage.getItem('cart'))||{}}catch{}
+function el(t,x,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function btn(x,f){const b=el('button',x);b.type='button';b.onclick=f;return b}
+function add(n,d){cart[n]=(cart[n]||0)+d;if(cart[n]<1)delete cart[n];try{localStorage.setItem('cart',JSON.stringify(cart))}catch{}$('done').hidden=true;draw()}
+const BOX='<rect x="22" y="14" width="76" height="62" rx="6" fill="#fff" stroke="#0b73ad" stroke-width="2"/><rect x="22" y="28" width="76" height="14" fill="#0b73ad"/><circle cx="44" cy="59" r="7" fill="#8fd0f4"/><circle cx="64" cy="59" r="7" fill="#8fd0f4"/>';
+const BOTTLE='<rect x="47" y="10" width="26" height="14" rx="3" fill="#0b73ad"/><rect x="36" y="24" width="48" height="58" rx="9" fill="#fff" stroke="#0b73ad" stroke-width="2"/><rect x="36" y="42" width="48" height="22" fill="#8fd0f4"/>';
+function picture(n,emoji){
+  const k=PRODUCTS.findIndex(p=>p[0]===n),box=el('div',null,'ico');
+  const shape=/[💊🥤]/u.test(emoji)?BOX:/[🍊☀🧴]/u.test(emoji)?BOTTLE:'<text x="60" y="62" font-size="46" text-anchor="middle">'+emoji+'</text>';
+  box.innerHTML='<svg viewBox="0 0 120 90" aria-hidden="true">'+shape+'</svg>';
+  const img=new Image();img.alt=n;img.onload=()=>box.replaceChildren(img);img.src='p'+(k+1)+'.jpg';
+  return box;
+}
+const price=n=>(PRODUCTS.find(p=>p[0]===n)||[])[3]||0;
+function draw(){
+  $('chips').replaceChildren(...['الكل',...new Set(PRODUCTS.map(p=>p[1]))].map(c=>{const b=btn(c,()=>{cat=c;draw()});b.setAttribute('aria-pressed',c===cat);return b}));
+  const q=$('q').value.trim();
+  const list=PRODUCTS.filter(p=>(cat==='الكل'||p[1]===cat)&&p[0].includes(q));
+  $('grid').replaceChildren(...list.map(([n,,i,pr,rx])=>{
+    const d=el('div',null,'p');
+    d.append(picture(n,i),el('b',n),el('span',pr?'تقريباً '+pr.toLocaleString('en')+' جنيه':'السعر عند التأكيد','mute'));
+    if(rx)d.append(el('span','يحتاج روشتة','rx'));
+    d.append(btn(cart[n]?'في السلة ('+cart[n]+') +':'أضف للسلة',()=>add(n,1)));return d}));
+  if(!list.length)$('grid').append(el('p','لا توجد نتيجة. اكتب اسم الدواء في خانة الطلب بالأسفل.','mute'));
+  const items=Object.entries(cart);
+  $('cart').replaceChildren(...items.length?items.map(([n,c])=>{const r=el('div',null,'line');r.append(el('span',n),btn('−',()=>add(n,-1)),el('b',c),btn('+',()=>add(n,1)));return r}):[el('p','السلة فارغة.','mute')]);
+  const count=items.reduce((s,[,c])=>s+c,0);
+  $('jump').hidden=!count;$('jump').textContent='عرض السلة ('+count+')';
+}
+// حالة الدوام بتوقيت الخرطوم (الجمعة عطلة)
+const now=new Date(Date.now()+2*3600e3),isOpen=now.getUTCDay()!==5&&now.getUTCHours()>=9&&now.getUTCHours()<21;
+$('open').textContent=isOpen?'● مفتوح الآن':'● مغلق الآن، يُراجع طلبك عند بدء الدوام';
+$('q').oninput=draw;
+$('jump').onclick=()=>$('cartTitle').scrollIntoView({behavior:'smooth'});
+new IntersectionObserver(e=>{$('jump').style.visibility=e[0].isIntersecting?'hidden':''}).observe($('f'));
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const lines=Object.entries(cart).map(([n,c])=>'- '+n+' × '+c+(price(n)?' (تقريباً '+(price(n)*c).toLocaleString('en')+' جنيه)':''));
+  if($('extra').value.trim())lines.push('- '+$('extra').value.trim());
+  if(!lines.length){$('extra').focus();return}
+  const msg=['طلب جديد — صيدلية د. محمد المصطفى',...lines,'الاسم: '+$('name').value,'الهاتف: '+$('phone').value,'العنوان: '+$('area').value+'، '+$('addr').value,'الدفع: '+$('pay').value].join('\n');
+  $('out').textContent=msg;$('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
+  $('done').hidden=false;$('done').scrollIntoView({behavior:'smooth'});
+};
+$('copy').onclick=()=>{const sel=()=>getSelection().selectAllChildren($('out'));
+  navigator.clipboard?navigator.clipboard.writeText($('out').textContent).then(()=>$('copy').textContent='تم النسخ',sel):sel()};
+$('copyacc').onclick=()=>{const sel=()=>getSelection().selectAllChildren($('acc'));
+  navigator.clipboard?navigator.clipboard.writeText('3473483').then(()=>$('copyacc').textContent='تم النسخ',sel):sel()};
+draw();
+</script>
+</body></html>
