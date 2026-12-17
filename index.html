@@ -7,9 +7,9 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>body{padding-top:env(safe-area-inset-top)}[hidden]{display:none!important}</style>
-<title>صيدلية د. محمد المصطفى</title>
+<title>صيدلية د. أحمد المصطفى</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="متجر صيدلية د. محمد المصطفى للتوصيل داخل الخرطوم. يتصفح الزبون المنتجات، يضيفها للسلة، ويرسل الطلب عبر واتساب.">
+<meta name="claude:search" content="متجر صيدلية د. أحمد المصطفى للتوصيل داخل الخرطوم وبحري. يتصفح الزبون المنتجات، يضيفها للسلة، ويرسل الطلب عبر واتساب.">
 <style>
 /* layout: green pharmacy header, search, category chips, product grid, cart and order form below */
 :root{--bg:#f4faff;--card:#fff;--fg:#123047;--mute:#547084;--line:#d3e8f7;--brand:#0b73ad;--onbrand:#fff;--gold:#8a5a00;--soft:#e3f3fd}
@@ -34,6 +34,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-top:10px}label>*{wid
 .go{width:100%;margin-top:14px;font-weight:700;display:block;text-align:center}
 #jump{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:16px;right:16px;max-width:488px;margin:auto;direction:rtl}
 #out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+#sum{font-weight:700;font-size:18px;color:var(--brand);text-align:left}
 .bank{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
 a.go{color:var(--onbrand);text-decoration:none;border-radius:12px;padding:10px}
 </style>
@@ -41,24 +42,25 @@ a.go{color:var(--onbrand);text-decoration:none;border-radius:12px;padding:10px}
 <main>
 <header>
 <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#0b73ad"/><path fill="#fff" d="M21 11h10v10h10v10H31v10H21V31H11V21h10z"/></svg>
-<div><h1>صيدلية دكتور محمد المصطفى</h1><p>توصيل الأدوية والمستلزمات داخل الخرطوم</p><p>من السبت إلى الخميس، 9 صباحاً – 9 مساءً</p><p id="open"></p></div>
+<div><h1>صيدلية دكتور أحمد المصطفى</h1><p>توصيل الأدوية والمستلزمات داخل الخرطوم وبحري</p><p>من السبت إلى الخميس، 9 صباحاً – 10 مساءً</p><p id="open"></p></div>
 </header>
 <input id="q" type="search" placeholder="ابحث عن دواء أو منتج" aria-label="بحث">
 <div class="chips" id="chips"></div>
 <div id="grid"></div>
-<p class="mute">الصور رسوم توضيحية والأسعار تقريبية. الصيدلي يؤكد التوفر والسعر النهائي.</p>
+<p class="mute">الصور رسوم توضيحية. الصيدلي يؤكد التوفر والسعر النهائي.</p>
 
 <h2 id="cartTitle">سلتك</h2>
 <div id="cart"></div>
+<p id="sum" hidden></p>
 <form id="f">
 <label>دواء غير موجود في القائمة<input id="extra"></label>
 <label>الاسم<input id="name" required></label>
 <label>رقم الهاتف<input id="phone" type="tel" required></label>
-<label>المنطقة<select id="area"><option>الخرطوم</option><option>أم درمان</option><option>بحري</option></select></label>
+<label>المنطقة<select id="area"><option>الخرطوم</option><option>بحري</option></select></label>
 <label>العنوان ووصف المكان<textarea id="addr" rows="2" required></textarea></label>
 <p class="mute">أدوية الروشتة لا تُصرف بدونها. أرفق صورتها في محادثة واتساب.</p>
 <label>طريقة الدفع<select id="pay"><option>الدفع عند الاستلام</option><option>بنكك</option></select></label>
-<div class="bank"><b>بنكك</b><div>رقم الحساب: <span id="acc" dir="ltr">3473483</span></div><div>الاسم: مهاب السر حسن</div>
+<div class="bank"><b>بنكك</b><div>رقم الحساب: <span id="acc" dir="ltr">2304672</span></div><div>الاسم: محمد مصطفى محمد مصطفى</div>
 <button type="button" id="copyacc">نسخ رقم الحساب</button>
 <p class="mute">حوّل بعد ما الصيدلي يؤكد السعر النهائي، وأرسل صورة الإشعار في واتساب.</p></div>
 <button class="go">تجهيز الطلب</button>
@@ -72,7 +74,7 @@ a.go{color:var(--onbrand);text-decoration:none;border-radius:12px;padding:10px}
 </main>
 <script>
 // ===== إعدادات الصيدلية: عدّل هنا =====
-const WHATSAPP='249114598167'; // رقم الصيدلية
+const WHATSAPP='249963666398'; // رقم الصيدلية
 const PRODUCTS=[ // [الاسم, القسم, الرمز, السعر بالجنيه (0 = عند التأكيد), يحتاج روشتة]
 ['باراسيتامول 500 ملجم','أدوية','💊',2000,false],
 ['أملاح الإرواء الفموي','أدوية','🥤',500,false],
@@ -109,34 +111,38 @@ function draw(){
   const list=PRODUCTS.filter(p=>(cat==='الكل'||p[1]===cat)&&p[0].includes(q));
   $('grid').replaceChildren(...list.map(([n,,i,pr,rx])=>{
     const d=el('div',null,'p');
-    d.append(picture(n,i),el('b',n),el('span',pr?'تقريباً '+pr.toLocaleString('en')+' جنيه':'السعر عند التأكيد','mute'));
+    d.append(picture(n,i),el('b',n),el('span',pr?pr.toLocaleString('en')+' جنيه':'السعر عند التأكيد','mute'));
     if(rx)d.append(el('span','يحتاج روشتة','rx'));
     d.append(btn(cart[n]?'في السلة ('+cart[n]+') +':'أضف للسلة',()=>add(n,1)));return d}));
   if(!list.length)$('grid').append(el('p','لا توجد نتيجة. اكتب اسم الدواء في خانة الطلب بالأسفل.','mute'));
   const items=Object.entries(cart);
   $('cart').replaceChildren(...items.length?items.map(([n,c])=>{const r=el('div',null,'line');r.append(el('span',n),btn('−',()=>add(n,-1)),el('b',c),btn('+',()=>add(n,1)));return r}):[el('p','السلة فارغة.','mute')]);
+  const total=items.reduce((s,[n,c])=>s+price(n)*c,0);
+  $('sum').hidden=!total;$('sum').textContent='المجموع: '+total.toLocaleString('en')+' جنيه';
   const count=items.reduce((s,[,c])=>s+c,0);
   $('jump').hidden=!count;$('jump').textContent='عرض السلة ('+count+')';
 }
 // حالة الدوام بتوقيت الخرطوم (الجمعة عطلة)
-const now=new Date(Date.now()+2*3600e3),isOpen=now.getUTCDay()!==5&&now.getUTCHours()>=9&&now.getUTCHours()<21;
+const now=new Date(Date.now()+2*3600e3),isOpen=now.getUTCDay()!==5&&now.getUTCHours()>=9&&now.getUTCHours()<22;
 $('open').textContent=isOpen?'● مفتوح الآن':'● مغلق الآن، يُراجع طلبك عند بدء الدوام';
 $('q').oninput=draw;
 $('jump').onclick=()=>$('cartTitle').scrollIntoView({behavior:'smooth'});
 new IntersectionObserver(e=>{$('jump').style.visibility=e[0].isIntersecting?'hidden':''}).observe($('f'));
 $('f').onsubmit=e=>{
   e.preventDefault();
-  const lines=Object.entries(cart).map(([n,c])=>'- '+n+' × '+c+(price(n)?' (تقريباً '+(price(n)*c).toLocaleString('en')+' جنيه)':''));
+  const lines=Object.entries(cart).map(([n,c])=>'- '+n+' × '+c+(price(n)?' ('+(price(n)*c).toLocaleString('en')+' جنيه)':''));
   if($('extra').value.trim())lines.push('- '+$('extra').value.trim());
   if(!lines.length){$('extra').focus();return}
-  const msg=['طلب جديد — صيدلية د. محمد المصطفى',...lines,'الاسم: '+$('name').value,'الهاتف: '+$('phone').value,'العنوان: '+$('area').value+'، '+$('addr').value,'الدفع: '+$('pay').value].join('\n');
+  const total=Object.entries(cart).reduce((s,[n,c])=>s+price(n)*c,0);
+  if(total)lines.push('المجموع: '+total.toLocaleString('en')+' جنيه'+($('extra').value.trim()?' (بدون الدواء المكتوب يدوياً)':''));
+  const msg=['طلب جديد — صيدلية د. أحمد المصطفى',...lines,'الاسم: '+$('name').value,'الهاتف: '+$('phone').value,'العنوان: '+$('area').value+'، '+$('addr').value,'الدفع: '+$('pay').value].join('\n');
   $('out').textContent=msg;$('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg);
   $('done').hidden=false;$('done').scrollIntoView({behavior:'smooth'});
 };
 $('copy').onclick=()=>{const sel=()=>getSelection().selectAllChildren($('out'));
   navigator.clipboard?navigator.clipboard.writeText($('out').textContent).then(()=>$('copy').textContent='تم النسخ',sel):sel()};
 $('copyacc').onclick=()=>{const sel=()=>getSelection().selectAllChildren($('acc'));
-  navigator.clipboard?navigator.clipboard.writeText('3473483').then(()=>$('copyacc').textContent='تم النسخ',sel):sel()};
+  navigator.clipboard?navigator.clipboard.writeText('2304672').then(()=>$('copyacc').textContent='تم النسخ',sel):sel()};
 draw();
 </script>
 </body></html>
